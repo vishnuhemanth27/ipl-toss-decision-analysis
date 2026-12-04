@@ -137,12 +137,64 @@ def main(download: bool = False, run_notebooks: bool = False) -> dict:
     (config.REPORTS / "results.json").write_text(json.dumps(_jsonable(results), indent=2))
     _print_summary(results, scores, by_period, hold_scores, by_era)
 
+    # 7. Live (ball-by-ball) win probability
+    results["winprob"] = run_winprob()
+
     if run_notebooks:
         for nb in sorted((ROOT / "notebooks").glob("*.ipynb")):
             print(f"executing {nb.name} ...")
             subprocess.run([sys.executable, "-m", "jupyter", "nbconvert", "--to", "notebook", "--execute",
                             "--inplace", str(nb)], check=True, cwd=nb.parent)
     return results
+
+
+def run_winprob() -> dict:
+    from ipl_toss import winprob as wp
+    r = wp.run()
+    labels = wp.LABELS
+    plots.wp_model_comparison({k: r[k]["scores_by_phase"] for k in (1, 2)})
+    plots.wp_calibration(r["preds"], [wp.FINAL, "XGBoost (match state)", "XGBoost (raw runs, no par scaling)"])
+    plots.wp_shap_importance({k: r[k]["shap_state"] for k in (1, 2)})
+    plots.wp_shap_beeswarm(r[2]["shap_values"], r[2]["shap_X"], labels)
+    plots.wp_shap_vs_permutation(r[1]["shap_context_model"], r[1]["permutation_context_model"],
+                                 "First innings, XGBoost with pre-match context", name="20_wp_shap_vs_permutation_inn1")
+    plots.wp_shap_vs_permutation(r[2]["shap_context_model"], r[2]["permutation_context_model"],
+                                 "Chase, XGBoost with pre-match context", name="20_wp_shap_vs_permutation_chase")
+    plots.wp_importance_by_phase({k: r[k]["shap_by_phase"] for k in (1, 2)}, labels)
+    par = round(float(r["finals"].loc[2025, "league_par"]))   # league par going into the 2025 final
+    m, cols = r[2]["final_model_2025"]
+    plots.wp_chase_surface({w: wp.chase_surface(m, cols, par, w) for w in (8, 5, 2)}, par)
+    for season, key in ((2025, "curve_2025_final"), (config.HOLDOUT_SEASON, "curve_2026_final")):
+        f = r["finals"].loc[season]
+        short = lambda t: config.TEAM_SHORT.get(t, t)
+        info = {"bat_first": f["bat_first"], "winner": f["winner"],
+                "title": f"IPL {season} final: {short(f['bat_first'])} {int(f['first_innings_runs'])} vs "
+                         f"{short(f['bat_second'])}, won by {short(f['winner'])}"
+                         + (" (holdout season)" if season == config.HOLDOUT_SEASON else " (test season)")}
+        plots.wp_match_curve(r[key], info, name=f"23_wp_{season}_final")
+
+    summary = {"states": r["states"], "finals": r["finals"][["id", "bat_first", "bat_second", "winner"]].to_dict(orient="index")}
+    for k in (1, 2):
+        summary[f"innings_{k}"] = {
+            "test_matches": r[k]["test_matches"], "holdout_matches": r[k]["holdout_matches"],
+            "test_scores": r[k]["scores"].round(4).to_dict(orient="index"),
+            "test_log_loss_by_phase": {f"{ph}|{m}": v for (ph, m), v in
+                                       r[k]["scores_by_phase"]["log_loss"].round(4).to_dict().items()},
+            "bootstrap_vs_final": r[k]["bootstrap_vs_final"],
+            "holdout_scores": r[k]["holdout_scores"].round(4).to_dict(orient="index"),
+            "shap_state_share": r[k]["shap_state"]["share"].round(4).to_dict(),
+            "shap_by_phase": r[k]["shap_by_phase"].round(4).to_dict(orient="index"),
+            "shap_context_model_share": r[k]["shap_context_model"]["share"].round(4).to_dict(),
+            "permutation_context_model": r[k]["permutation_context_model"]["log_loss_increase"].round(5).to_dict(),
+        }
+    (config.REPORTS / "winprob_results.json").write_text(json.dumps(_jsonable(summary), indent=2, default=str))
+    print("\n=== Live win probability ===")
+    for k in (1, 2):
+        print(f"Innings {k}: test 2024-25 ({summary[f'innings_{k}']['test_matches']} matches)")
+        print(r[k]["scores"].round(4).to_string())
+        print(f"Holdout {config.HOLDOUT_SEASON}:")
+        print(r[k]["holdout_scores"].round(4).to_string())
+    return summary
 
 
 def _print_summary(r, scores, by_period, hold_scores, by_era):

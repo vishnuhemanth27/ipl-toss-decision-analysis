@@ -269,3 +269,135 @@ def original_audit(audit: dict, name="15_original_model_audit"):
     axes[0].set_ylabel("Accuracy predicting bat/field")
     fig.suptitle("Original coursework model vs simple baselines", y=1.02)
     return _save(fig, name)
+
+
+# ============================================================ live win probability (notebook 04)
+WP_COLORS = {"Base rate": GREY, "XGBoost (raw runs, no par scaling)": "#b9bec7", "Logistic (match state)": BLUE,
+             "XGBoost (match state)": ORANGE, "XGBoost (state + context)": GREEN}
+
+
+def wp_model_comparison(by_phase: dict, name="16_wp_model_comparison"):
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.2), sharey=False)
+    for ax, (inn, title) in zip(axes, [(1, "First innings: P(batting team wins)"), (2, "Chase: P(chasing team wins)")]):
+        t = by_phase[inn]["log_loss"].unstack(0)            # rows = models, cols = phases
+        t = t.drop(index="Base rate")
+        x = np.arange(t.shape[1])
+        w = 0.8 / len(t)
+        for j, (m, row) in enumerate(t.iterrows()):
+            ax.bar(x + (j - (len(t) - 1) / 2) * w, row.to_numpy(), w, color=WP_COLORS[m], label=m)
+        ax.axhline(np.log(2), color="black", lw=0.8, ls="--")
+        ax.set_xticks(x, t.columns)
+        ax.set_ylabel("Log loss on 2024-25 (lower is better)")
+        ax.set_title(title, fontsize=10)
+    axes[0].legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(1.1, 1.22), ncol=4)
+    fig.suptitle("Live models on unseen seasons 2024-25 (dashed = coin flip)", y=1.1)
+    return _save(fig, name)
+
+
+def wp_calibration(preds: dict, models, name="17_wp_calibration"):
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.6))
+    for ax, inn in zip(axes, (1, 2)):
+        p = preds[inn]
+        for m in models:
+            t, q = calibration_curve(p["label"], p[m], n_bins=10, strategy="quantile")
+            ax.plot(q, t, "o-", color=WP_COLORS[m], label=m, ms=4)
+        ax.plot([0, 1], [0, 1], "k--", lw=0.8)
+        ax.set_xlabel("Predicted win probability")
+        ax.set_ylabel("Observed win rate")
+        ax.set_title("First innings" if inn == 1 else "Chase", fontsize=10)
+    axes[0].legend(frameon=False, fontsize=8)
+    fig.suptitle("Calibration on 2024-25 (deciles of predicted probability; dashed = perfect)", y=1.02)
+    return _save(fig, name)
+
+
+def wp_shap_importance(imp: dict, name="18_wp_shap_importance"):
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+    for ax, inn in zip(axes, (1, 2)):
+        t = imp[inn].iloc[::-1]
+        ax.barh(t["label"], t["share"], color=BLUE)
+        for y, v in enumerate(t["share"]):
+            ax.text(v + 0.005, y, f"{v:.0%}", va="center", fontsize=8)
+        ax.set_xlabel("Share of mean |SHAP value|")
+        ax.set_title("First innings" if inn == 1 else "Chase", fontsize=10)
+        ax.set_xlim(0, t["share"].max() * 1.25)
+    fig.suptitle("What drives live win probability? (SHAP, XGBoost on match state, 2024-25)", y=1.02)
+    fig.tight_layout()
+    return _save(fig, name)
+
+
+def wp_shap_beeswarm(sv: pd.DataFrame, X: pd.DataFrame, labels: dict, name="19_wp_shap_beeswarm_chase",
+                     sample: int = 6000):
+    import shap
+    idx = np.random.default_rng(config.SEED).choice(len(X), size=min(sample, len(X)), replace=False)
+    Xs = X.iloc[idx].rename(columns=labels)
+    plt.figure()                              # summary_plot draws on the current figure
+    shap.summary_plot(sv.to_numpy()[idx], Xs, show=False, plot_size=(8, 4.6), max_display=12)
+    fig = plt.gcf()
+    fig.axes[0].set_title("Chase: SHAP value per ball (log-odds of the chasing team winning)", fontsize=10)
+    return _save(fig, name)
+
+
+def wp_shap_vs_permutation(shap_ctx: pd.DataFrame, perm: pd.DataFrame, title: str, name="20_wp_shap_vs_permutation"):
+    t = shap_ctx[["share", "label", "group"]].join(perm[["log_loss_increase"]])
+    t["perm_share"] = t["log_loss_increase"].clip(lower=0) / t["log_loss_increase"].clip(lower=0).sum()
+    t = t.sort_values("share")
+    fig, ax = plt.subplots(figsize=(8, 4.8))
+    y = np.arange(len(t))
+    ax.barh(y + 0.2, t["share"], 0.4, color=GREY, label="SHAP: how much the model uses it")
+    ax.barh(y - 0.2, t["perm_share"], 0.4, color=BLUE, label="Permutation on 2024-25: how much it helps predict")
+    ax.set_yticks(y, [f"{l}{' *' if g == 'pre-match context' else ''}" for l, g in zip(t["label"], t["group"])])
+    ax.set_xlabel("Share of total importance")
+    ax.legend(frameon=False, fontsize=8, loc="lower right")
+    ax.set_title(title + "  (* = pre-match context)", fontsize=10)
+    return _save(fig, name)
+
+
+def wp_importance_by_phase(by_phase: dict, labels: dict, name="21_wp_importance_by_phase", top: int = 5):
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4), sharey=True)
+    order = ["Powerplay (overs 1-6)", "Middle (7-15)", "Death (16-20)"]
+    for ax, inn in zip(axes, (1, 2)):
+        t = by_phase[inn].reindex(order)
+        keep = t.mean().sort_values(ascending=False).index[:top]
+        for c in keep:
+            ax.plot(range(3), t[c], "o-", label=labels.get(c, c))
+        ax.set_xticks(range(3), ["Powerplay", "Middle", "Death"])
+        ax.set_ylabel("Share of mean |SHAP|")
+        ax.set_title("First innings" if inn == 1 else "Chase", fontsize=10)
+        ax.legend(frameon=False, fontsize=8)
+    fig.suptitle("Which factors matter in each phase of the innings?", y=1.02)
+    return _save(fig, name)
+
+
+def wp_chase_surface(surfaces: dict, par: float, name="22_wp_chase_surface"):
+    fig, axes = plt.subplots(1, len(surfaces), figsize=(4.2 * len(surfaces), 4), sharey=True)
+    for ax, (w, s) in zip(axes, surfaces.items()):
+        im = ax.imshow(s.to_numpy(), origin="lower", aspect="auto", cmap="RdBu", vmin=0, vmax=1,
+                       extent=[1, 120, 1, 120])
+        cs = ax.contour(s.columns, s.index, s.to_numpy(), levels=[0.25, 0.5, 0.75], colors="black", linewidths=0.7)
+        ax.clabel(cs, fmt=lambda v: f"{v:.0%}", fontsize=8)
+        ax.set_title(f"{w} wickets in hand", fontsize=10)
+        ax.set_xlabel("Balls left")
+    axes[0].set_ylabel("Runs needed")
+    fig.colorbar(im, ax=axes, shrink=0.85, label="P(chasing team wins)")
+    fig.suptitle(f"Chase win probability (logistic model, par score {par:.0f})", y=1.02)
+    return _save(fig, name)
+
+
+def wp_match_curve(curve: pd.DataFrame, info: dict, name: str):
+    c = curve.copy()
+    c["x"] = np.where(c["innings"] == 1, c["legal_balls"], 120 + c["legal_balls"])
+    end = 1.0 if info["winner"] == info["bat_first"] else 0.0
+    fig, ax = plt.subplots(figsize=(10, 4))
+    ax.plot(c["x"], c["p_bat_first"], color=BLUE, lw=1.6)
+    ax.plot([c["x"].iloc[-1], c["x"].iloc[-1] + 1], [c["p_bat_first"].iloc[-1], end], color=BLUE, lw=1.6, ls=":")
+    w = c[c["wicket"] > 0]
+    ax.scatter(w["x"], w["p_bat_first"], color=ORANGE, zorder=3, s=22, label="Wicket")
+    ax.axvline(120, color="black", lw=0.8)
+    ax.axhline(0.5, color=GREY, lw=0.8, ls="--")
+    ax.set_ylim(0, 1)
+    ax.set_xticks([0, 36, 90, 120, 156, 210, 240], ["0", "6", "15", "20 | 0", "6", "15", "20"])
+    ax.set_xlabel("Overs (first innings | chase)")
+    ax.set_ylabel(f"P({config.TEAM_SHORT.get(info['bat_first'], info['bat_first'])} wins)")
+    ax.legend(frameon=False, loc="upper left")
+    ax.set_title(info["title"], fontsize=10)
+    return _save(fig, name)

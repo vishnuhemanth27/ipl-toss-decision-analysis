@@ -118,6 +118,45 @@ def extract_matches(zip_path: Path = config.CRICSHEET_ZIP) -> pd.DataFrame:
     return extract(zip_path)[0]
 
 
+def parse_ball_states(match_id: str, doc: dict) -> list[dict]:
+    """Match state before the first ball and after every delivery of both regular innings.
+
+    Columns: id, innings (1/2), batting_team, delivery (sequence no.), legal_balls, runs, wickets,
+    ball_runs, ball_wicket, target_runs, target_overs (2nd innings only).
+    """
+    rows = []
+    regular = [i for i in doc.get("innings", []) if not i.get("super_over")]
+    for n, inn in enumerate(regular[:2], start=1):
+        tgt = inn.get("target", {})
+        base = {"id": int(match_id), "innings": n, "batting_team": inn["team"],
+                "target_runs": tgt.get("runs"), "target_overs": tgt.get("overs")}
+        legal = runs = wkts = seq = 0
+        rows.append({**base, "delivery": 0, "legal_balls": 0, "runs": 0, "wickets": 0,
+                     "ball_runs": 0, "ball_wicket": 0})
+        for over in inn.get("overs", []):
+            for d in over["deliveries"]:
+                seq += 1
+                extras = d.get("extras", {})
+                if "wides" not in extras and "noballs" not in extras:
+                    legal += 1
+                r = d["runs"]["total"]
+                w = sum(1 for x in d.get("wickets", []) if x["kind"] != "retired hurt")
+                runs += r
+                wkts += w
+                rows.append({**base, "delivery": seq, "legal_balls": legal, "runs": runs, "wickets": wkts,
+                             "ball_runs": r, "ball_wicket": w})
+    return rows
+
+
+def extract_ball_states(zip_path: Path = config.CRICSHEET_ZIP) -> pd.DataFrame:
+    rows = []
+    with zipfile.ZipFile(zip_path) as z:
+        for name in z.namelist():
+            if name.endswith(".json") and "/" not in name:
+                rows.extend(parse_ball_states(name[:-5], json.loads(z.read(name))))
+    return pd.DataFrame(rows)
+
+
 def cross_check(kaggle: pd.DataFrame, cricsheet: pd.DataFrame) -> dict:
     """Agreement between the Kaggle file and Cricsheet on overlapping seasons (2008-2017).
 

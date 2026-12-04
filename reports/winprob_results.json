@@ -1,0 +1,390 @@
+{
+  "states": {
+    "1": {
+      "matches": 1185,
+      "rows": 148299
+    },
+    "2": {
+      "matches": 1185,
+      "rows": 137893
+    }
+  },
+  "finals": {
+    "2025": {
+      "id": 1473511,
+      "bat_first": "Royal Challengers Bengaluru",
+      "bat_second": "Punjab Kings",
+      "winner": "Royal Challengers Bengaluru"
+    },
+    "2026": {
+      "id": 1535465,
+      "bat_first": "Gujarat Titans",
+      "bat_second": "Royal Challengers Bengaluru",
+      "winner": "Royal Challengers Bengaluru"
+    }
+  },
+  "innings_1": {
+    "test_matches": 138,
+    "holdout_matches": 70,
+    "test_scores": {
+      "Base rate": {
+        "log_loss": 0.6946,
+        "brier": 0.2507,
+        "auc": 0.5
+      },
+      "XGBoost (raw runs, no par scaling)": {
+        "log_loss": 0.6009,
+        "brier": 0.207,
+        "auc": 0.7453
+      },
+      "Logistic (match state)": {
+        "log_loss": 0.6062,
+        "brier": 0.2099,
+        "auc": 0.7407
+      },
+      "XGBoost (match state)": {
+        "log_loss": 0.6116,
+        "brier": 0.2123,
+        "auc": 0.733
+      },
+      "XGBoost (state + context)": {
+        "log_loss": 0.6074,
+        "brier": 0.2098,
+        "auc": 0.7244
+      }
+    },
+    "test_log_loss_by_phase": {
+      "Powerplay (overs 1-6)|Base rate": 0.6938,
+      "Powerplay (overs 1-6)|XGBoost (raw runs, no par scaling)": 0.6478,
+      "Powerplay (overs 1-6)|Logistic (match state)": 0.6566,
+      "Powerplay (overs 1-6)|XGBoost (match state)": 0.6578,
+      "Powerplay (overs 1-6)|XGBoost (state + context)": 0.6548,
+      "Middle (7-15)|Base rate": 0.6944,
+      "Middle (7-15)|XGBoost (raw runs, no par scaling)": 0.5943,
+      "Middle (7-15)|Logistic (match state)": 0.6024,
+      "Middle (7-15)|XGBoost (match state)": 0.6038,
+      "Middle (7-15)|XGBoost (state + context)": 0.599,
+      "Death (16-20)|Base rate": 0.6958,
+      "Death (16-20)|XGBoost (raw runs, no par scaling)": 0.558,
+      "Death (16-20)|Logistic (match state)": 0.5546,
+      "Death (16-20)|XGBoost (match state)": 0.5717,
+      "Death (16-20)|XGBoost (state + context)": 0.5672
+    },
+    "bootstrap_vs_final": {
+      "Base rate": {
+        "model": "Base rate",
+        "reference": "Logistic (match state)",
+        "mean_diff": 0.08837595979014688,
+        "ci": [
+          0.04738938247724477,
+          0.1251585977619261
+        ]
+      },
+      "XGBoost (raw runs, no par scaling)": {
+        "model": "XGBoost (raw runs, no par scaling)",
+        "reference": "Logistic (match state)",
+        "mean_diff": -0.005368290782628561,
+        "ci": [
+          -0.031636505555594115,
+          0.022641232944777694
+        ]
+      },
+      "XGBoost (match state)": {
+        "model": "XGBoost (match state)",
+        "reference": "Logistic (match state)",
+        "mean_diff": 0.005350988321690909,
+        "ci": [
+          -0.00617652384668721,
+          0.020754406589080742
+        ]
+      },
+      "XGBoost (state + context)": {
+        "model": "XGBoost (state + context)",
+        "reference": "Logistic (match state)",
+        "mean_diff": 0.0011729565045378245,
+        "ci": [
+          -0.040161565118209924,
+          0.04703247431552382
+        ]
+      }
+    },
+    "holdout_scores": {
+      "Base rate": {
+        "log_loss": 0.6756,
+        "brier": 0.2412,
+        "auc": 0.5
+      },
+      "XGBoost (raw runs, no par scaling)": {
+        "log_loss": 0.693,
+        "brier": 0.247,
+        "auc": 0.6891
+      },
+      "Logistic (match state)": {
+        "log_loss": 0.6341,
+        "brier": 0.2225,
+        "auc": 0.701
+      },
+      "XGBoost (match state)": {
+        "log_loss": 0.6498,
+        "brier": 0.227,
+        "auc": 0.6921
+      },
+      "XGBoost (state + context)": {
+        "log_loss": 0.6726,
+        "brier": 0.2345,
+        "auc": 0.6638
+      }
+    },
+    "shap_state_share": {
+      "ahead_of_par": 0.3165000081062317,
+      "wickets_left": 0.2508000135421753,
+      "balls_left": 0.16670000553131104,
+      "projected_ratio": 0.1216999962925911,
+      "last30_ratio": 0.0617000013589859,
+      "wkts_last_30": 0.0421999990940094,
+      "crr_ratio": 0.04050000011920929
+    },
+    "shap_by_phase": {
+      "Death (16-20)": {
+        "ahead_of_par": 0.39809998869895935,
+        "projected_ratio": 0.09449999779462814,
+        "wickets_left": 0.26460000872612,
+        "balls_left": 0.15129999816417694,
+        "crr_ratio": 0.035599999129772186,
+        "last30_ratio": 0.03420000150799751,
+        "wkts_last_30": 0.021800000220537186
+      },
+      "Middle (7-15)": {
+        "ahead_of_par": 0.3756999969482422,
+        "projected_ratio": 0.13369999825954437,
+        "wickets_left": 0.2126999944448471,
+        "balls_left": 0.13220000267028809,
+        "crr_ratio": 0.04560000076889992,
+        "last30_ratio": 0.05640000104904175,
+        "wkts_last_30": 0.043699998408555984
+      },
+      "Powerplay (overs 1-6)": {
+        "ahead_of_par": 0.09749999642372131,
+        "projected_ratio": 0.14380000531673431,
+        "wickets_left": 0.2906999886035919,
+        "balls_left": 0.2451999932527542,
+        "crr_ratio": 0.039799999445676804,
+        "last30_ratio": 0.11209999769926071,
+        "wkts_last_30": 0.07079999893903732
+      }
+    },
+    "shap_context_model_share": {
+      "ahead_of_par": 0.20170000195503235,
+      "venue_offset": 0.17720000445842743,
+      "xi_margin": 0.15600000321865082,
+      "elo_diff": 0.09430000185966492,
+      "home_diff": 0.09359999746084213,
+      "wickets_left": 0.08169999718666077,
+      "projected_ratio": 0.04800000041723251,
+      "last30_ratio": 0.03929999843239784,
+      "wkts_last_30": 0.031700000166893005,
+      "balls_left": 0.028599999845027924,
+      "won_toss": 0.02590000070631504,
+      "crr_ratio": 0.02199999988079071
+    },
+    "permutation_context_model": {
+      "ahead_of_par": 0.06562,
+      "xi_margin": 0.02104,
+      "elo_diff": 0.01069,
+      "wickets_left": 0.00875,
+      "projected_ratio": 0.00821,
+      "crr_ratio": 0.00399,
+      "last30_ratio": 0.00349,
+      "home_diff": 0.00323,
+      "venue_offset": 0.00308,
+      "wkts_last_30": 0.00188,
+      "balls_left": 0.00076,
+      "won_toss": 0.00066
+    }
+  },
+  "innings_2": {
+    "test_matches": 138,
+    "holdout_matches": 70,
+    "test_scores": {
+      "Base rate": {
+        "log_loss": 0.6957,
+        "brier": 0.2513,
+        "auc": 0.5
+      },
+      "XGBoost (raw runs, no par scaling)": {
+        "log_loss": 0.4584,
+        "brier": 0.1429,
+        "auc": 0.8773
+      },
+      "Logistic (match state)": {
+        "log_loss": 0.4052,
+        "brier": 0.1286,
+        "auc": 0.9033
+      },
+      "XGBoost (match state)": {
+        "log_loss": 0.417,
+        "brier": 0.1346,
+        "auc": 0.8948
+      },
+      "XGBoost (state + context)": {
+        "log_loss": 0.4195,
+        "brier": 0.1358,
+        "auc": 0.8939
+      }
+    },
+    "test_log_loss_by_phase": {
+      "Powerplay (overs 1-6)|Base rate": 0.6929,
+      "Powerplay (overs 1-6)|XGBoost (raw runs, no par scaling)": 0.5516,
+      "Powerplay (overs 1-6)|Logistic (match state)": 0.4897,
+      "Powerplay (overs 1-6)|XGBoost (match state)": 0.4939,
+      "Powerplay (overs 1-6)|XGBoost (state + context)": 0.4923,
+      "Middle (7-15)|Base rate": 0.6942,
+      "Middle (7-15)|XGBoost (raw runs, no par scaling)": 0.4732,
+      "Middle (7-15)|Logistic (match state)": 0.4118,
+      "Middle (7-15)|XGBoost (match state)": 0.4241,
+      "Middle (7-15)|XGBoost (state + context)": 0.4329,
+      "Death (16-20)|Base rate": 0.7037,
+      "Death (16-20)|XGBoost (raw runs, no par scaling)": 0.2731,
+      "Death (16-20)|Logistic (match state)": 0.2531,
+      "Death (16-20)|XGBoost (match state)": 0.2759,
+      "Death (16-20)|XGBoost (state + context)": 0.27
+    },
+    "bootstrap_vs_final": {
+      "Base rate": {
+        "model": "Base rate",
+        "reference": "Logistic (match state)",
+        "mean_diff": 0.29045612858889225,
+        "ci": [
+          0.217575912142537,
+          0.35315619377439483
+        ]
+      },
+      "XGBoost (raw runs, no par scaling)": {
+        "model": "XGBoost (raw runs, no par scaling)",
+        "reference": "Logistic (match state)",
+        "mean_diff": 0.05320734834064362,
+        "ci": [
+          -0.0045557149173660934,
+          0.12363028772618563
+        ]
+      },
+      "XGBoost (match state)": {
+        "model": "XGBoost (match state)",
+        "reference": "Logistic (match state)",
+        "mean_diff": 0.011765651547645683,
+        "ci": [
+          -0.015430788935733596,
+          0.03933362970483674
+        ]
+      },
+      "XGBoost (state + context)": {
+        "model": "XGBoost (state + context)",
+        "reference": "Logistic (match state)",
+        "mean_diff": 0.014250966238750917,
+        "ci": [
+          -0.023084835678783756,
+          0.05354561640279289
+        ]
+      }
+    },
+    "holdout_scores": {
+      "Base rate": {
+        "log_loss": 0.6841,
+        "brier": 0.2455,
+        "auc": 0.5
+      },
+      "XGBoost (raw runs, no par scaling)": {
+        "log_loss": 0.3633,
+        "brier": 0.1178,
+        "auc": 0.9471
+      },
+      "Logistic (match state)": {
+        "log_loss": 0.3146,
+        "brier": 0.0964,
+        "auc": 0.9533
+      },
+      "XGBoost (match state)": {
+        "log_loss": 0.3498,
+        "brier": 0.1112,
+        "auc": 0.9255
+      },
+      "XGBoost (state + context)": {
+        "log_loss": 0.3645,
+        "brier": 0.117,
+        "auc": 0.9141
+      }
+    },
+    "shap_state_share": {
+      "rrr_ratio": 0.2102999985218048,
+      "req_ratio": 0.1988999992609024,
+      "balls_left": 0.15919999778270721,
+      "target_ratio": 0.14100000262260437,
+      "wickets_left": 0.13189999759197235,
+      "crr_ratio": 0.08049999922513962,
+      "wkts_last_30": 0.043699998408555984,
+      "last30_ratio": 0.03449999913573265
+    },
+    "shap_by_phase": {
+      "Death (16-20)": {
+        "req_ratio": 0.22030000388622284,
+        "rrr_ratio": 0.20839999616146088,
+        "balls_left": 0.21410000324249268,
+        "wickets_left": 0.1574999988079071,
+        "crr_ratio": 0.06030000001192093,
+        "last30_ratio": 0.023499999195337296,
+        "wkts_last_30": 0.02930000051856041,
+        "target_ratio": 0.08659999817609787
+      },
+      "Middle (7-15)": {
+        "req_ratio": 0.20800000429153442,
+        "rrr_ratio": 0.2304999977350235,
+        "balls_left": 0.10890000313520432,
+        "wickets_left": 0.12250000238418579,
+        "crr_ratio": 0.08609999716281891,
+        "last30_ratio": 0.03579999879002571,
+        "wkts_last_30": 0.04569999873638153,
+        "target_ratio": 0.16259999573230743
+      },
+      "Powerplay (overs 1-6)": {
+        "req_ratio": 0.15549999475479126,
+        "rrr_ratio": 0.17970000207424164,
+        "balls_left": 0.16899999976158142,
+        "wickets_left": 0.11349999904632568,
+        "crr_ratio": 0.09830000251531601,
+        "last30_ratio": 0.04690000042319298,
+        "wkts_last_30": 0.05959999933838844,
+        "target_ratio": 0.17749999463558197
+      }
+    },
+    "shap_context_model_share": {
+      "rrr_ratio": 0.19040000438690186,
+      "req_ratio": 0.16539999842643738,
+      "balls_left": 0.11670000106096268,
+      "target_ratio": 0.10140000283718109,
+      "wickets_left": 0.08940000087022781,
+      "crr_ratio": 0.07119999825954437,
+      "venue_offset": 0.051600001752376556,
+      "xi_margin": 0.05079999938607216,
+      "elo_diff": 0.04670000076293945,
+      "wkts_last_30": 0.04340000078082085,
+      "last30_ratio": 0.028200000524520874,
+      "home_diff": 0.023499999195337296,
+      "won_toss": 0.021299999207258224
+    },
+    "permutation_context_model": {
+      "rrr_ratio": 0.12273,
+      "req_ratio": 0.10326,
+      "balls_left": 0.0427,
+      "target_ratio": 0.04006,
+      "wickets_left": 0.03763,
+      "venue_offset": 0.00626,
+      "wkts_last_30": 0.00539,
+      "home_diff": 0.00408,
+      "won_toss": 0.00205,
+      "elo_diff": 0.00076,
+      "last30_ratio": 0.00062,
+      "crr_ratio": 0.00045,
+      "xi_margin": -0.00619
+    }
+  }
+}
