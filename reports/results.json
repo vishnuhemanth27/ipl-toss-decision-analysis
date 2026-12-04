@@ -1,0 +1,1003 @@
+{
+  "data_quality": {
+    "rows": 1243,
+    "seasons": [
+      2008,
+      2026
+    ],
+    "matches_per_season": {
+      "2008": 58,
+      "2009": 57,
+      "2010": 60,
+      "2011": 73,
+      "2012": 74,
+      "2013": 76,
+      "2014": 60,
+      "2015": 59,
+      "2016": 60,
+      "2017": 59,
+      "2018": 60,
+      "2019": 60,
+      "2020": 60,
+      "2021": 60,
+      "2022": 74,
+      "2023": 74,
+      "2024": 71,
+      "2025": 74,
+      "2026": 74
+    },
+    "missing_by_column": {
+      "city": 51,
+      "winner": 9,
+      "second_innings_runs": 6,
+      "player_of_match": 9
+    },
+    "duplicate_ids": 0,
+    "result_counts": {
+      "normal": 1218,
+      "tie": 16,
+      "no result": 9
+    },
+    "dl_applied": 23,
+    "raw_team_names": 19,
+    "team_names_renamed": [
+      "Delhi Daredevils",
+      "Kings XI Punjab",
+      "Rising Pune Supergiants",
+      "Royal Challengers Bangalore"
+    ],
+    "raw_venue_names": 41,
+    "venue_names_merged": [
+      "Arun Jaitley Stadium",
+      "Dubai International Cricket Stadium",
+      "Feroz Shah Kotla, Delhi",
+      "M Chinnaswamy Stadium, Bangalore",
+      "MA Chidambaram Stadium",
+      "Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh",
+      "Punjab Cricket Association Stadium, Mohali, Chandigarh",
+      "Rajiv Gandhi International Stadium, Uppal",
+      "Sardar Patel Stadium, Motera, Ahmedabad",
+      "Sharjah Cricket Stadium",
+      "Subrata Roy Sahara Stadium, Pune"
+    ]
+  },
+  "kaggle_cross_check": {
+    "kaggle_rows": 636,
+    "cricsheet_rows": 636,
+    "paired": 636,
+    "toss_winner_agreement": 1.0,
+    "toss_decision_agreement": 1.0,
+    "winner_agreement": 1.0
+  },
+  "era_summary": {
+    "2008-17": {
+      "seasons": "2008-2017",
+      "matches": 626,
+      "field_share": 0.57,
+      "toss_winner_win_rate": 0.514,
+      "chasing_win_rate": 0.551,
+      "avg_first_innings": 160.421
+    },
+    "2018-22": {
+      "seasons": "2018-2022",
+      "matches": 306,
+      "field_share": 0.755,
+      "toss_winner_win_rate": 0.526,
+      "chasing_win_rate": 0.556,
+      "avg_first_innings": 168.116
+    },
+    "2023+ (Impact Player)": {
+      "seasons": "2023-2025",
+      "matches": 214,
+      "field_share": 0.757,
+      "toss_winner_win_rate": 0.505,
+      "chasing_win_rate": 0.495,
+      "avg_first_innings": 187.81
+    }
+  },
+  "strength_persistence": {
+    "2009-17": {
+      "team_seasons": 71.0,
+      "r": 0.137,
+      "ci_low": -0.1,
+      "ci_high": 0.359,
+      "p_value": 0.255
+    },
+    "2018-25": {
+      "team_seasons": 68.0,
+      "r": -0.096,
+      "ci_low": -0.327,
+      "ci_high": 0.146,
+      "p_value": 0.435
+    }
+  },
+  "tests": {
+    "toss_advantage": {
+      "test": "Exact binomial",
+      "n": 1146,
+      "wins": 591,
+      "rate": 0.5157068062827225,
+      "ci": [
+        0.4867684628590168,
+        0.544540201238834
+      ],
+      "p_value": 0.3011836470385017
+    },
+    "chasing_advantage": {
+      "test": "Exact binomial",
+      "n": 1146,
+      "chasing_wins": 621,
+      "rate": 0.5418848167539267,
+      "ci": [
+        0.5129460404824954,
+        0.5705437304451072
+      ],
+      "p_value": 0.004989850178021296
+    },
+    "decision_chi2": {
+      "test": "Pearson chi-square (2x2)",
+      "table": [
+        [
+          408,
+          342
+        ],
+        [
+          183,
+          213
+        ]
+      ],
+      "field_rate": 0.544,
+      "bat_rate": 0.4621212121212121,
+      "diff": 0.08187878787878794,
+      "diff_ci": [
+        0.02120082596463345,
+        0.14255674979294242
+      ],
+      "odds_ratio": 1.3885533505895886,
+      "chi2": 6.956702198830121,
+      "p_value": 0.008350581111474494,
+      "min_expected": 191.7801047120419
+    },
+    "decision_permutation": {
+      "test": "Permutation (two-sided)",
+      "observed_diff": 0.08187878787878794,
+      "p_value": 0.009299070092990702,
+      "n_perm": 10000
+    },
+    "decision_cmh_by_season": {
+      "test": "Cochran-Mantel-Haenszel (strata = season)",
+      "mh_odds_ratio": 1.3529367631708673,
+      "crude_odds_ratio": 1.3885533505895886,
+      "chi2": 5.246261904697505,
+      "p_value": 0.02199397089922354
+    },
+    "decision_with_controls": {
+      "test": "Logistic regression + likelihood-ratio test",
+      "n": 1146,
+      "lr_stat": 6.079307248132409,
+      "p_value": 0.013677439585561417,
+      "field_or": 1.400523744800588,
+      "field_or_ci": [
+        1.0709192148781175,
+        1.831573037909773
+      ]
+    },
+    "impact_era_interaction": {
+      "test": "Logistic regression with field x (season >= 2023) interaction, LR test",
+      "field_or_before_2023": 1.5589760132034562,
+      "field_or_from_2023": 0.8398637918681524,
+      "ratio_of_ors": 0.5387278474813485,
+      "ratio_ci": [
+        0.2661333362457461,
+        1.0905349091024525
+      ],
+      "lr_stat": 2.96272323218318,
+      "p_value": 0.08520432652263529
+    }
+  },
+  "decision_chi2_by_era": {
+    "2008-17": {
+      "test": "Pearson chi-square (2x2)",
+      "table": [
+        [
+          199,
+          158
+        ],
+        [
+          123,
+          146
+        ]
+      ],
+      "field_rate": 0.5574229691876751,
+      "bat_rate": 0.45724907063197023,
+      "diff": 0.10017389855570485,
+      "diff_ci": [
+        0.02144242276380695,
+        0.17890537434760276
+      ],
+      "odds_ratio": 1.49500874755583,
+      "chi2": 6.162749652360671,
+      "p_value": 0.013046824221431743,
+      "min_expected": 130.63258785942492
+    },
+    "2018-22": {
+      "test": "Pearson chi-square (2x2)",
+      "table": [
+        [
+          128,
+          103
+        ],
+        [
+          33,
+          42
+        ]
+      ],
+      "field_rate": 0.5541125541125541,
+      "bat_rate": 0.44,
+      "diff": 0.11411255411255411,
+      "diff_ci": [
+        -0.015228858970346038,
+        0.24345396719545426
+      ],
+      "odds_ratio": 1.5816416593115623,
+      "chi2": 2.9571111142017097,
+      "p_value": 0.08550057731391174,
+      "min_expected": 35.53921568627451
+    },
+    "2023+ (Impact Player)": {
+      "test": "Pearson chi-square (2x2)",
+      "table": [
+        [
+          81,
+          81
+        ],
+        [
+          27,
+          25
+        ]
+      ],
+      "field_rate": 0.5,
+      "bat_rate": 0.5192307692307693,
+      "diff": -0.019230769230769273,
+      "diff_ci": [
+        -0.1753378122229689,
+        0.13687627376143036
+      ],
+      "odds_ratio": 0.9259259259259259,
+      "chi2": 0.05823657474600867,
+      "p_value": 0.8093051323150005,
+      "min_expected": 25.757009345794394
+    }
+  },
+  "decision_effect_by_era": {
+    "2008-17": {
+      "matches": 626.0,
+      "field_or": 1.6189398403388173,
+      "or_ci_low": 1.135159035025541,
+      "or_ci_high": 2.308897807061285,
+      "p_value": 0.007519024980744075
+    },
+    "2018-22": {
+      "matches": 306.0,
+      "field_or": 1.5053793221964704,
+      "or_ci_low": 0.8621972656925055,
+      "or_ci_high": 2.6283624338295124,
+      "p_value": 0.14941326016492973
+    },
+    "2023+ (Impact Player)": {
+      "matches": 214.0,
+      "field_or": 0.8681199510915603,
+      "or_ci_low": 0.4547612739071044,
+      "or_ci_high": 1.6572041040529761,
+      "p_value": 0.6679963209920623
+    }
+  },
+  "venue_tests": [
+    {
+      "venue": "Sawai Mansingh Stadium, Jaipur",
+      "matches": 64,
+      "field_win_rate": 0.6756756756756757,
+      "bat_win_rate": 0.4074074074074074,
+      "p_value": 0.04297482512569209,
+      "p_bh": 0.5586727266339971,
+      "significant_after_bh": false
+    },
+    {
+      "venue": "Rajiv Gandhi International Stadium, Hyderabad",
+      "matches": 81,
+      "field_win_rate": 0.45652173913043476,
+      "bat_win_rate": 0.2857142857142857,
+      "p_value": 0.16629909204660437,
+      "p_bh": 0.6489235283357041,
+      "significant_after_bh": false
+    },
+    {
+      "venue": "Eden Gardens, Kolkata",
+      "matches": 99,
+      "field_win_rate": 0.5671641791044776,
+      "bat_win_rate": 0.40625,
+      "p_value": 0.196738107930911,
+      "p_bh": 0.6489235283357041,
+      "significant_after_bh": false
+    },
+    {
+      "venue": "PCA IS Bindra Stadium, Mohali",
+      "matches": 61,
+      "field_win_rate": 0.5227272727272727,
+      "bat_win_rate": 0.35294117647058826,
+      "p_value": 0.26636393822424503,
+      "p_bh": 0.6489235283357041,
+      "significant_after_bh": false
+    },
+    {
+      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+      "matches": 35,
+      "field_win_rate": 0.6111111111111112,
+      "bat_win_rate": 0.4117647058823529,
+      "p_value": 0.3175386015456982,
+      "p_bh": 0.6489235283357041,
+      "significant_after_bh": false
+    },
+    {
+      "venue": "Maharashtra Cricket Association Stadium, Pune",
+      "matches": 51,
+      "field_win_rate": 0.5,
+      "bat_win_rate": 0.631578947368421,
+      "p_value": 0.3983608684758805,
+      "p_bh": 0.6489235283357041,
+      "significant_after_bh": false
+    },
+    {
+      "venue": "MA Chidambaram Stadium, Chennai",
+      "matches": 89,
+      "field_win_rate": 0.4634146341463415,
+      "bat_win_rate": 0.5625,
+      "p_value": 0.3988992969117304,
+      "p_bh": 0.6489235283357041,
+      "significant_after_bh": false
+    },
+    {
+      "venue": "Wankhede Stadium, Mumbai",
+      "matches": 124,
+      "field_win_rate": 0.5473684210526316,
+      "bat_win_rate": 0.4482758620689655,
+      "p_value": 0.39933755589889486,
+      "p_bh": 0.6489235283357041,
+      "significant_after_bh": false
+    },
+    {
+      "venue": "M Chinnaswamy Stadium, Bengaluru",
+      "matches": 95,
+      "field_win_rate": 0.5465116279069767,
+      "bat_win_rate": 0.4444444444444444,
+      "p_value": 0.7286048313577795,
+      "p_bh": 0.9943503665272418,
+      "significant_after_bh": false
+    },
+    {
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "matches": 43,
+      "field_win_rate": 0.44,
+      "bat_win_rate": 0.3888888888888889,
+      "p_value": 0.7648848973286475,
+      "p_bh": 0.9943503665272418,
+      "significant_after_bh": false
+    },
+    {
+      "venue": "Dr DY Patil Sports Academy, Navi Mumbai",
+      "matches": 37,
+      "field_win_rate": 0.5555555555555556,
+      "bat_win_rate": 0.5,
+      "p_value": 1.0,
+      "p_bh": 1.0,
+      "significant_after_bh": false
+    },
+    {
+      "venue": "Arun Jaitley Stadium, Delhi",
+      "matches": 94,
+      "field_win_rate": 0.5172413793103449,
+      "bat_win_rate": 0.5,
+      "p_value": 1.0,
+      "p_bh": 1.0,
+      "significant_after_bh": false
+    },
+    {
+      "venue": "Narendra Modi Stadium, Ahmedabad",
+      "matches": 44,
+      "field_win_rate": 0.46875,
+      "bat_win_rate": 0.4166666666666667,
+      "p_value": 1.0,
+      "p_bh": 1.0,
+      "significant_after_bh": false
+    }
+  ],
+  "controlled_coefficients": {
+    "const": {
+      "coef": 0.0471,
+      "se": 0.6872,
+      "odds_ratio": 1.0482,
+      "or_ci_low": 0.2726,
+      "or_ci_high": 4.031,
+      "p_value": 0.9454
+    },
+    "chose_field": {
+      "coef": 0.3368,
+      "se": 0.1369,
+      "odds_ratio": 1.4005,
+      "or_ci_low": 1.0709,
+      "or_ci_high": 1.8316,
+      "p_value": 0.0139
+    },
+    "elo_diff": {
+      "coef": 0.3081,
+      "se": 0.214,
+      "odds_ratio": 1.3609,
+      "or_ci_low": 0.8946,
+      "or_ci_high": 2.0701,
+      "p_value": 0.15
+    },
+    "form_diff": {
+      "coef": -0.238,
+      "se": 0.5121,
+      "odds_ratio": 0.7882,
+      "or_ci_low": 0.2889,
+      "or_ci_high": 2.1506,
+      "p_value": 0.6422
+    },
+    "h2h_a": {
+      "coef": -0.1807,
+      "se": 0.5296,
+      "odds_ratio": 0.8347,
+      "or_ci_low": 0.2956,
+      "or_ci_high": 2.3565,
+      "p_value": 0.7329
+    },
+    "home_diff": {
+      "coef": 0.1698,
+      "se": 0.0724,
+      "odds_ratio": 1.1851,
+      "or_ci_low": 1.0284,
+      "or_ci_high": 1.3657,
+      "p_value": 0.019
+    },
+    "venue_chase_rate": {
+      "coef": -0.3209,
+      "se": 0.9889,
+      "odds_ratio": 0.7255,
+      "or_ci_low": 0.1044,
+      "or_ci_high": 5.0389,
+      "p_value": 0.7455
+    },
+    "s_2009": {
+      "coef": 0.4747,
+      "se": 0.3824,
+      "odds_ratio": 1.6076,
+      "or_ci_low": 0.7598,
+      "or_ci_high": 3.4012,
+      "p_value": 0.2144
+    },
+    "s_2010": {
+      "coef": 0.1749,
+      "se": 0.3763,
+      "odds_ratio": 1.1911,
+      "or_ci_low": 0.5697,
+      "or_ci_high": 2.4902,
+      "p_value": 0.6421
+    },
+    "s_2011": {
+      "coef": 0.1228,
+      "se": 0.3589,
+      "odds_ratio": 1.1306,
+      "or_ci_low": 0.5595,
+      "or_ci_high": 2.2847,
+      "p_value": 0.7324
+    },
+    "s_2012": {
+      "coef": -0.1664,
+      "se": 0.3591,
+      "odds_ratio": 0.8467,
+      "or_ci_low": 0.4189,
+      "or_ci_high": 1.7115,
+      "p_value": 0.6431
+    },
+    "s_2013": {
+      "coef": -0.01,
+      "se": 0.3574,
+      "odds_ratio": 0.9901,
+      "or_ci_low": 0.4914,
+      "or_ci_high": 1.9946,
+      "p_value": 0.9777
+    },
+    "s_2014": {
+      "coef": -0.0442,
+      "se": 0.3762,
+      "odds_ratio": 0.9567,
+      "or_ci_low": 0.4577,
+      "or_ci_high": 1.9999,
+      "p_value": 0.9064
+    },
+    "s_2015": {
+      "coef": -0.0485,
+      "se": 0.3831,
+      "odds_ratio": 0.9526,
+      "or_ci_low": 0.4496,
+      "or_ci_high": 2.0185,
+      "p_value": 0.8992
+    },
+    "s_2016": {
+      "coef": 0.2657,
+      "se": 0.3764,
+      "odds_ratio": 1.3044,
+      "or_ci_low": 0.6238,
+      "or_ci_high": 2.7276,
+      "p_value": 0.4802
+    },
+    "s_2017": {
+      "coef": 0.2626,
+      "se": 0.3805,
+      "odds_ratio": 1.3003,
+      "or_ci_low": 0.6168,
+      "or_ci_high": 2.7412,
+      "p_value": 0.4901
+    },
+    "s_2018": {
+      "coef": 0.1091,
+      "se": 0.3739,
+      "odds_ratio": 1.1153,
+      "or_ci_low": 0.5359,
+      "or_ci_high": 2.3208,
+      "p_value": 0.7705
+    },
+    "s_2019": {
+      "coef": 0.3128,
+      "se": 0.3847,
+      "odds_ratio": 1.3673,
+      "or_ci_low": 0.6432,
+      "or_ci_high": 2.9064,
+      "p_value": 0.4162
+    },
+    "s_2020": {
+      "coef": -0.2228,
+      "se": 0.3945,
+      "odds_ratio": 0.8002,
+      "or_ci_low": 0.3693,
+      "or_ci_high": 1.7339,
+      "p_value": 0.5722
+    },
+    "s_2021": {
+      "coef": 0.2644,
+      "se": 0.3843,
+      "odds_ratio": 1.3026,
+      "or_ci_low": 0.6134,
+      "or_ci_high": 2.7664,
+      "p_value": 0.4914
+    },
+    "s_2022": {
+      "coef": -0.1058,
+      "se": 0.3596,
+      "odds_ratio": 0.8996,
+      "or_ci_low": 0.4446,
+      "or_ci_high": 1.8204,
+      "p_value": 0.7686
+    },
+    "s_2023": {
+      "coef": -0.1482,
+      "se": 0.3593,
+      "odds_ratio": 0.8622,
+      "or_ci_low": 0.4264,
+      "or_ci_high": 1.7435,
+      "p_value": 0.6799
+    },
+    "s_2024": {
+      "coef": -0.2518,
+      "se": 0.3655,
+      "odds_ratio": 0.7774,
+      "or_ci_low": 0.3798,
+      "or_ci_high": 1.5913,
+      "p_value": 0.4908
+    },
+    "s_2025": {
+      "coef": 0.4496,
+      "se": 0.3693,
+      "odds_ratio": 1.5677,
+      "or_ci_low": 0.7602,
+      "or_ci_high": 3.2327,
+      "p_value": 0.2234
+    }
+  },
+  "model_scores": {
+    "Base rate": {
+      "log_loss": 0.6937,
+      "brier": 0.2503,
+      "auc": 0.4759,
+      "accuracy": 0.5128
+    },
+    "Toss decision only": {
+      "log_loss": 0.6917,
+      "brier": 0.2493,
+      "auc": 0.5176,
+      "accuracy": 0.5416
+    },
+    "Elo only": {
+      "log_loss": 0.6932,
+      "brier": 0.25,
+      "auc": 0.5172,
+      "accuracy": 0.5283
+    },
+    "Playing-XI strength only": {
+      "log_loss": 0.694,
+      "brier": 0.2504,
+      "auc": 0.5074,
+      "accuracy": 0.4954
+    },
+    "Logistic (3 features)": {
+      "log_loss": 0.6916,
+      "brier": 0.2491,
+      "auc": 0.5466,
+      "accuracy": 0.5488
+    },
+    "Logistic (7 features)": {
+      "log_loss": 0.6988,
+      "brier": 0.2526,
+      "auc": 0.5301,
+      "accuracy": 0.5427
+    },
+    "Gradient boosting": {
+      "log_loss": 0.7059,
+      "brier": 0.2561,
+      "auc": 0.5023,
+      "accuracy": 0.4974
+    }
+  },
+  "model_scores_by_period": {
+    "2011-2017|log_loss": {
+      "Base rate": 0.6943,
+      "Toss decision only": 0.6906,
+      "Elo only": 0.6899,
+      "Playing-XI strength only": 0.6923,
+      "Logistic (3 features)": 0.683,
+      "Logistic (7 features)": 0.6966,
+      "Gradient boosting": 0.7136
+    },
+    "2011-2017|auc": {
+      "Base rate": 0.4825,
+      "Toss decision only": 0.5319,
+      "Elo only": 0.5396,
+      "Playing-XI strength only": 0.5289,
+      "Logistic (3 features)": 0.5843,
+      "Logistic (7 features)": 0.5505,
+      "Gradient boosting": 0.5005
+    },
+    "2011-2017|accuracy": {
+      "Base rate": 0.5077,
+      "Toss decision only": 0.5541,
+      "Elo only": 0.5232,
+      "Playing-XI strength only": 0.5011,
+      "Logistic (3 features)": 0.5784,
+      "Logistic (7 features)": 0.5541,
+      "Gradient boosting": 0.4945
+    },
+    "2018-2025|log_loss": {
+      "Base rate": 0.6932,
+      "Toss decision only": 0.6927,
+      "Elo only": 0.6961,
+      "Playing-XI strength only": 0.6955,
+      "Logistic (3 features)": 0.699,
+      "Logistic (7 features)": 0.7008,
+      "Gradient boosting": 0.6991
+    },
+    "2018-2025|auc": {
+      "Base rate": 0.458,
+      "Toss decision only": 0.5062,
+      "Elo only": 0.4974,
+      "Playing-XI strength only": 0.4833,
+      "Logistic (3 features)": 0.5119,
+      "Logistic (7 features)": 0.5119,
+      "Gradient boosting": 0.5001
+    },
+    "2018-2025|accuracy": {
+      "Base rate": 0.5173,
+      "Toss decision only": 0.5308,
+      "Elo only": 0.5327,
+      "Playing-XI strength only": 0.4904,
+      "Logistic (3 features)": 0.5231,
+      "Logistic (7 features)": 0.5327,
+      "Gradient boosting": 0.5
+    }
+  },
+  "test_matches": 973,
+  "bootstrap_vs_base_rate": {
+    "Toss decision only": {
+      "model": "Toss decision only",
+      "reference": "Base rate",
+      "mean_diff": -0.002006052441099547,
+      "ci": [
+        -0.007563949405268255,
+        0.00358417741504905
+      ],
+      "p_better": 0.7557
+    },
+    "Elo only": {
+      "model": "Elo only",
+      "reference": "Base rate",
+      "mean_diff": -0.0004942739523358235,
+      "ci": [
+        -0.00534432779521328,
+        0.004512115500359549
+      ],
+      "p_better": 0.5757
+    },
+    "Playing-XI strength only": {
+      "model": "Playing-XI strength only",
+      "reference": "Base rate",
+      "mean_diff": 0.00028955204775536536,
+      "ci": [
+        -0.0033363468737441252,
+        0.0039638514657132995
+      ],
+      "p_better": 0.4349
+    },
+    "Logistic (3 features)": {
+      "model": "Logistic (3 features)",
+      "reference": "Base rate",
+      "mean_diff": -0.002096312069363235,
+      "ci": [
+        -0.012076630148069605,
+        0.008278586704770302
+      ],
+      "p_better": 0.6544
+    },
+    "Logistic (7 features)": {
+      "model": "Logistic (7 features)",
+      "reference": "Base rate",
+      "mean_diff": 0.005141542625145191,
+      "ci": [
+        -0.006737942098424781,
+        0.017372739105731193
+      ],
+      "p_better": 0.2026
+    },
+    "Gradient boosting": {
+      "model": "Gradient boosting",
+      "reference": "Base rate",
+      "mean_diff": 0.012164838938749577,
+      "ci": [
+        0.0010981214167651754,
+        0.02358183214365494
+      ],
+      "p_better": 0.0152
+    }
+  },
+  "bootstrap_vs_base_rate_2018_on": {
+    "Toss decision only": {
+      "model": "Toss decision only",
+      "reference": "Base rate",
+      "mean_diff": -0.0005189963854561928,
+      "ci": [
+        -0.00793691112159046,
+        0.007019440336825465
+      ],
+      "p_better": 0.5619
+    },
+    "Elo only": {
+      "model": "Elo only",
+      "reference": "Base rate",
+      "mean_diff": 0.0028841521191138374,
+      "ci": [
+        -0.0031139601191436826,
+        0.008934328103009745
+      ],
+      "p_better": 0.1771
+    },
+    "Playing-XI strength only": {
+      "model": "Playing-XI strength only",
+      "reference": "Base rate",
+      "mean_diff": 0.0022613672917122744,
+      "ci": [
+        -0.002038942723213377,
+        0.00666284326616222
+      ],
+      "p_better": 0.1463
+    },
+    "Logistic (3 features)": {
+      "model": "Logistic (3 features)",
+      "reference": "Base rate",
+      "mean_diff": 0.005858837786965872,
+      "ci": [
+        -0.006773443813392357,
+        0.01924965668028513
+      ],
+      "p_better": 0.1912
+    },
+    "Logistic (7 features)": {
+      "model": "Logistic (7 features)",
+      "reference": "Base rate",
+      "mean_diff": 0.007590361111623621,
+      "ci": [
+        -0.006241221536400527,
+        0.021726419057191342
+      ],
+      "p_better": 0.1459
+    },
+    "Gradient boosting": {
+      "model": "Gradient boosting",
+      "reference": "Base rate",
+      "mean_diff": 0.005948354187637129,
+      "ci": [
+        -0.006674956746511894,
+        0.018854003308988624
+      ],
+      "p_better": 0.1843
+    }
+  },
+  "mcnemar_final_vs_gbm": {
+    "only_a_correct": 141,
+    "only_b_correct": 91,
+    "p_value": 0.0012466473351903948
+  },
+  "holdout_season": 2026,
+  "holdout_scores": {
+    "Base rate": {
+      "log_loss": 0.6928,
+      "brier": 0.2498,
+      "auc": 0.5,
+      "accuracy": 0.5139
+    },
+    "Toss decision only": {
+      "log_loss": 0.6764,
+      "brier": 0.2416,
+      "auc": 0.6158,
+      "accuracy": 0.625
+    },
+    "Elo only": {
+      "log_loss": 0.6905,
+      "brier": 0.2487,
+      "auc": 0.5336,
+      "accuracy": 0.5556
+    },
+    "Playing-XI strength only": {
+      "log_loss": 0.6943,
+      "brier": 0.2506,
+      "auc": 0.4826,
+      "accuracy": 0.5556
+    },
+    "Logistic (3 features)": {
+      "log_loss": 0.6749,
+      "brier": 0.241,
+      "auc": 0.6224,
+      "accuracy": 0.5833
+    },
+    "Logistic (7 features)": {
+      "log_loss": 0.6724,
+      "brier": 0.2398,
+      "auc": 0.6363,
+      "accuracy": 0.5694
+    },
+    "Gradient boosting": {
+      "log_loss": 0.7033,
+      "brier": 0.2545,
+      "auc": 0.5193,
+      "accuracy": 0.5694
+    }
+  },
+  "holdout_description": {
+    "matches": 72,
+    "field_share": 0.8243243243243243,
+    "decision": {
+      "test": "Pearson chi-square (2x2)",
+      "table": [
+        [
+          35,
+          25
+        ],
+        [
+          2,
+          10
+        ]
+      ],
+      "field_rate": 0.5833333333333334,
+      "bat_rate": 0.16666666666666666,
+      "diff": 0.41666666666666674,
+      "diff_ci": [
+        0.17167116859915998,
+        0.6616621647341735
+      ],
+      "odds_ratio": 7.0,
+      "chi2": 6.949806949806952,
+      "p_value": 0.008382827879988787,
+      "min_expected": 5.833333333333333
+    },
+    "chasing": {
+      "test": "Exact binomial",
+      "n": 72,
+      "chasing_wins": 45,
+      "rate": 0.625,
+      "ci": [
+        0.5095289902692697,
+        0.7278082165816158
+      ],
+      "p_value": 0.04437092000802569
+    },
+    "avg_first_innings": 195.70422535211267
+  },
+  "holdout_bootstrap_vs_base_rate": {
+    "Toss decision only": {
+      "model": "Toss decision only",
+      "reference": "Base rate",
+      "mean_diff": -0.016358152639938242,
+      "ci": [
+        -0.031110057554863513,
+        -0.0012319807641829105
+      ],
+      "p_better": 0.9829
+    },
+    "Elo only": {
+      "model": "Elo only",
+      "reference": "Base rate",
+      "mean_diff": -0.0022416067309463305,
+      "ci": [
+        -0.012094716236970369,
+        0.007760964509844786
+      ],
+      "p_better": 0.665
+    },
+    "Playing-XI strength only": {
+      "model": "Playing-XI strength only",
+      "reference": "Base rate",
+      "mean_diff": 0.0015578064964916452,
+      "ci": [
+        -0.007197936053855561,
+        0.010171174237516536
+      ],
+      "p_better": 0.37
+    },
+    "Logistic (3 features)": {
+      "model": "Logistic (3 features)",
+      "reference": "Base rate",
+      "mean_diff": -0.017877226938973794,
+      "ci": [
+        -0.043185502726866706,
+        0.008838953689011681
+      ],
+      "p_better": 0.903
+    },
+    "Logistic (7 features)": {
+      "model": "Logistic (7 features)",
+      "reference": "Base rate",
+      "mean_diff": -0.020319453246916887,
+      "ci": [
+        -0.04795037552844358,
+        0.009055040483799742
+      ],
+      "p_better": 0.9162
+    },
+    "Gradient boosting": {
+      "model": "Gradient boosting",
+      "reference": "Base rate",
+      "mean_diff": 0.010525291139752178,
+      "ci": [
+        -0.018370490599736194,
+        0.04284258782459519
+      ],
+      "p_better": 0.2515
+    }
+  },
+  "original_model_audit": {
+    "random_split": {
+      "lr_accuracy": 0.6929133858267716,
+      "svm_accuracy": 0.6299212598425197,
+      "majority_baseline": 0.6377952755905512,
+      "test_size": 127,
+      "mcnemar_lr_vs_svm": {
+        "only_a_correct": 9,
+        "only_b_correct": 1,
+        "p_value": 0.021484375
+      }
+    },
+    "time_split_2016_17": {
+      "lr_accuracy": 0.5546218487394958,
+      "always_field_baseline": 0.8151260504201681,
+      "test_size": 119
+    }
+  }
+}
